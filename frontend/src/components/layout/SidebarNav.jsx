@@ -4,7 +4,7 @@ import {
   Table, 
   Zap, 
   BarChart3, 
-  MapPin 
+  MapPin
 } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 
@@ -17,47 +17,64 @@ const navItems = [
 ];
 
 export default function SidebarNav() {
-  const { toggleTheme } = useTheme();
+  const { toggleTheme, isMobileMenuOpen, toggleMobileMenu, closeMobileMenu } = useTheme();
 
   return (
-    <aside className="fixed left-0 top-0 z-40 h-full w-64 bg-cyber-black/95 border-r-2 border-chrome/30 backdrop-blur-xl shadow-neon-glow">
-      {/* Logo */}
-      <div className="flex h-20 items-center border-b border-chrome/20 px-6">
-        <div className="glitch-text text-2xl font-cyber tracking-widest text-neon-cyan" data-text="CYBER|SPRING">
-          CYBER|SPRING
+    <>
+      {/* Mobile menu button - now handled in Header */}
+
+      {/* Sidebar */}
+      <aside className={`fixed inset-y-0 left-0 z-40 w-64 lg:w-72 bg-white/3 backdrop-blur-xl shadow-2xl shadow-black/50 border-r border-white/10 transition-transform duration-300 ${
+        isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
+      } lg:translate-x-0 lg:static lg:shadow-card`}>
+        
+        {/* Logo */}
+        <div className="flex h-20 items-center px-6 border-b border-white/10">
+          <div className="text-xl lg:text-2xl font-semibold tracking-tight bg-gradient-to-r from-white to-gray-200 bg-clip-text text-transparent">
+            TrafficSpring
+          </div>
         </div>
-      </div>
 
-      {/* Nav Links */}
-      <nav className="mt-8 px-4">
-        {navItems.map(({ to, icon: Icon, label }) => (
-          <NavLink
-            key={to}
-            to={to}
-            className={({ isActive }) => `
-              cyber-panel mb-3 flex h-14 items-center px-4 text-neon-cyan transition-all hover:scale-[1.02] hover:shadow-mag-glow
-              ${isActive ? 'shadow-lime-glow bg-neon-lime/10 border-neon-lime/50' : 'border-chrome/30 hover:border-neon-cyan/50'}
-            `}
+        {/* Nav Links */}
+        <nav className="mt-8 px-4 lg:px-6 space-y-1">
+          {navItems.map(({ to, icon: Icon, label }) => (
+            <NavLink
+              key={to}
+              to={to}
+              className={({ isActive }) => [
+                "nav-link group flex items-center rounded-xl h-14 px-4 font-medium transition-all duration-200",
+                isActive ? "nav-link-active shadow-md" : "hover:shadow-sm"
+              ].join(' ')}
+              onClick={closeMobileMenu}
+            >
+              <Icon className="h-5 w-5 flex-shrink-0 text-gray-400 group-hover:text-white transition-colors" />
+              <span className="ml-4 truncate text-sm">{label}</span>
+            </NavLink>
+          ))}
+        </nav>
+
+        {/* Bottom Controls */}
+        <div className="absolute bottom-8 left-6 right-6">
+          <button
+            onClick={toggleTheme}
+            className="w-full btn-secondary text-xs uppercase tracking-wide"
           >
-            <Icon className="h-5 w-5" />
-            <span className="ml-4 font-hud font-semibold tracking-wide">{label}</span>
-          </NavLink>
-        ))}
-      </nav>
+            Toggle Light Mode
+          </button>
+        </div>
 
-      {/* Bottom Controls */}
-      <div className="absolute bottom-6 left-0 right-0 px-4">
-        <button
-          onClick={toggleTheme}
-          className="neon-button w-full !text-neon-magenta shadow-mag-glow hover:shadow-[0_0_40px_rgba(255,0,255,1)]"
-        >
-          TOGGLE MATRIX
-        </button>
-      </div>
+        {/* Bottom border */}
+        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+      </aside>
 
-      {/* HUD bar */}
-      <div className="hud-bar bottom-0" />
-    </aside>
+      {/* Mobile overlay */}
+      {isMobileMenuOpen && (
+        <div 
+          className="fixed inset-0 z-30 bg-black/50 backdrop-blur-sm lg:hidden"
+          onClick={toggleMobileMenu}
+        />
+      )}
+    </>
   );
 }
 

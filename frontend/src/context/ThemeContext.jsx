@@ -1,9 +1,9 @@
 import { createContext, useContext, useState, useEffect } from 'react';
-
 const ThemeContext = createContext();
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState('cyberpunk'); // 'cyberpunk' | 'light'
+  const [theme, setTheme] = useState('cyberpunk');
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     if (theme === 'cyberpunk') {
@@ -19,8 +19,22 @@ export function ThemeProvider({ children }) {
     setTheme(prev => prev === 'cyberpunk' ? 'light' : 'cyberpunk');
   };
 
+  const toggleMobileMenu = () => {
+    setIsMobileMenuOpen(prev => !prev);
+  };
+
+  const closeMobileMenu = () => {
+    setIsMobileMenuOpen(false);
+  };
+
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
+    <ThemeContext.Provider value={{ 
+      theme, 
+      toggleTheme,
+      isMobileMenuOpen,
+      toggleMobileMenu,
+      closeMobileMenu
+    }}>
       {children}
     </ThemeContext.Provider>
   );

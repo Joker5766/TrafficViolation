@@ -30,11 +30,11 @@ export default function App() {
     <ThemeProvider>
       <ApiProvider>
         <Router>
-          <div className="flex">
+<div className="flex min-h-screen">
             <SidebarNav />
-            <div className="flex-1 ml-64">
+            <div className="flex-1 ml-0 lg:ml-64 transition-all duration-300">
               <Header />
-              <main className="p-8">
+              <main className="p-4 sm:p-6 lg:p-8">
                 <Routes>
                   <Route path="/dashboard" element={<PageTransition><Dashboard /></PageTransition>} />
                   <Route path="/records" element={<PageTransition><Records /></PageTransition>} />
