@@ -64,8 +64,8 @@ export default {
           from: { width: '0' },
           to: { width: '100%' },
         },
-        'blink-caret': {
-          from, to: { borderColor: 'transparent' },
+'blink-caret': {
+          'from, to': { borderColor: 'transparent' },
           '50%': { borderColor: '#00d4ff' },
         },
         matrixRain: {

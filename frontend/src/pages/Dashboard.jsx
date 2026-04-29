@@ -4,7 +4,8 @@ import { AlertTriangle, TrendingUp, MapPin, Activity, Wifi } from 'lucide-react'
 import NeonMetricCard from '../components/ui/NeonMetricCard';
 import StatusHUD from '../components/ui/StatusHUD';
 import CyberZoneChart from '../components/charts/CyberZoneChart';
-import { useApi, usePolling } from '../context/ApiContext';
+import { useApi } from '../context/ApiContext';
+import { usePolling } from '../hooks/usePolling';
 import { formatCurrency } from '../utils/formatters';
 
 export default function Dashboard() {
