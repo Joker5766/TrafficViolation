@@ -1,15 +1,20 @@
-# TrafficSpring Frontend Redesign - Cyberpunk Aesthetic
-Status: 🚀 In Progress
+# TrafficSpring Setup Progress
 
-## Plan Steps
-- [x] **Step 1: Update configs** (package.json deps, tailwind.config.js cyberpunk theme, vite.config.js PWA/routing) ✓
-- [x] **Step 2: Create context & hooks** (ThemeContext, ApiContext, useApi, usePolling) ✓
-- [x] **Step 3: Build core components** (Header, SidebarNav, StatusHUD, MetricNeonCard, GlowingButton, etc.) ✓
-- [x] **Step 4: Create chart & form components** (CyberZoneChart, HoloCheckForm, FilterMatrix) ✓
-- [ ] **Step 5: Build pages** (Dashboard.jsx, Records.jsx, CheckVehicle.jsx, Stats.jsx, MapCyber.jsx)
-- [ ] **Step 6: Update App.jsx** (Router + layout wrapper)
-- [ ] **Step 7: Add utils & cyber effects** (particles.js, glitch.js, neon.css)
-- [ ] **Step 8: Install deps & test** (npm install, npm run dev)
-- [ ] **Step 9: PWA/manifest & complete**
+## ✅ Completed
+- [x] Fix npm execution policy (use `npm.cmd`)
+- [x] Install dependencies (`npm install`)
+- [x] Install missing `vite-plugin-pwa`
+- [x] Fix Dashboard.jsx import (usePolling from hooks)
+- [x] Fix tailwind.config.js PostCSS syntax error (comma shorthand)
+- [x] Dev server running at http://localhost:3001/
 
-Current Step: 5/9
+## 🔄 Theme Refinement (Dark Bluis Cyberpunk)
+1. Update tailwind.config.js colors: reduce lime/magenta vibrancy, emphasize cyber-blue (#0a0e17, #00b4d8)
+2. Tone down index.css gradients/glows (less saturation/opacity)
+3. Update component classes (NeonButton, NeonMetricCard, etc.)
+4. Test visual changes
+5. Backend integration check (API calls)
+
+## Backend
+- [ ] Confirm Java Spring Boot server status
+- [ ] Test API endpoints (/traffic/stats, etc.)
